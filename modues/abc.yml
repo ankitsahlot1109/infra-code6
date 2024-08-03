@@ -1,7 +1,7 @@
 trigger:
 - main
 
-pool: agent002
+pool: terraform-project
 
 stages:
   - stage: TerraformInitPlan
@@ -14,56 +14,42 @@ stages:
           - task: TerraformInstaller@1
             inputs:
               terraformVersion: 'latest'
-
           - task: TerraformTaskV4@4
             inputs:
               provider: 'azurerm'
               command: 'init'
-              backendServiceArm: 'sauravserver'
-              backendAzureRmResourceGroupName: 'saurav'
-              backendAzureRmStorageAccountName: 'sauravstor1234'
-              backendAzureRmContainerName: 'stor'
-              backendAzureRmKey: 'abcd'
-            
+              backendServiceArm: 'mini-terraform'
+              backendAzureRmResourceGroupName: 'bulbul-rg'
+              backendAzureRmStorageAccountName: 'yamlstorage1'
+              backendAzureRmContainerName: 'yaml'
+              backendAzureRmKey: 'back.tfstate'
           - task: TerraformTaskV4@4
             inputs:
               provider: 'azurerm'
               command: 'plan'
-              environmentServiceNameAzureRM: 'sauravserver'
-          
-  - stage: ManualValidatin
-    displayName: Manual Validatin
-    pool: server
-    dependsOn: TerraformInitPlan
-    jobs:
-      - job: 
-        displayName: Manual Validation 
-        timeoutInMinutes: 60
-        steps:
-        
-          - task: ManualValidation@1
-            inputs:
-              notifyUsers: 'bhumihrjee@gmail.com'
-              instructions: 'ok'
-            
-  - stage: TerraformApply
-    dependsOn: ManualValidatin
-    displayName: Terraform Apply
-    jobs:
-      - job: 
-        steps:
-          
-          - task: TerraformTaskV4@4
-            inputs:
-              provider: 'azurerm'
-              command: 'init'
-              backendServiceArm: 'sauravserver'
-              backendAzureRmResourceGroupName: 'saurav'
-              backendAzureRmStorageAccountName: 'sauravstor1234'
-              backendAzureRmContainerName: 'stor'
-              backendAzureRmKey: 'lovers'
+              environmentServiceNameAzureRM: 'mini-terraform'
           - task: TerraformTaskV4@4
             inputs:
               provider: 'azurerm'
               command: 'apply'
-              environmentServiceNameAzureRM: 'sauravserver'
+              environmentServiceNameAzureRM: 'mini-terraform'
+          
+          
+  # - stage: ManualValidatin
+  #   displayName: Manual Validatin
+  #   pool: server
+  #   dependsOn: TerraformInitPlan
+  #   jobs:
+  #     - job: 
+  #       displayName: Manual Validation 
+  #       timeoutInMinutes: 60
+  #       steps:
+        
+  #         - task: ManualValidation@1
+  #           inputs:
+  #             notifyUsers: 'bhumihrjee@gmail.com'
+  #             instructions: 'ok'
+            
+
+          
+        
