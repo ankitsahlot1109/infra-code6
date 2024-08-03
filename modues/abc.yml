@@ -18,6 +18,7 @@ stages:
             inputs:
               provider: 'azurerm'
               command: 'init'
+              workingDirectory: '$(System.DefaultWorkingDirectory)/demo/modules'
               backendServiceArm: 'mini-terraform'
               backendAzureRmResourceGroupName: 'bulbul-rg'
               backendAzureRmStorageAccountName: 'yamlstorage1'
