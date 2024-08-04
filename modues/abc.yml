@@ -2,9 +2,7 @@ trigger:
 - main
 
 pool: terraform-project
-
-
-        steps:
+steps:
           
           - task: TerraformInstaller@1
             inputs:
