@@ -3,12 +3,7 @@ trigger:
 
 pool: terraform-project
 
-stages:
-  - stage: TerraformInitPlan
-    displayName: TerraformInitPlan
-    jobs:
-      - job: 
-        displayName: TerraformInstallINITPlan
+
         steps:
           
           - task: TerraformInstaller@1
