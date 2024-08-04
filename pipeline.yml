@@ -26,4 +26,37 @@ stages:
            command: 'plan'
            workingDirectory: '$(System.DefaultWorkingDirectory)/modues/'
            environmentServiceNameAzureRM: 'mini-terraform'
-     
+  - stage: Manualvalidation
+    jobs:
+      - job : 
+        pool: server
+        steps:
+        - task: ManualValidation@1
+          inputs:
+            notifyUsers: 'ankitkumarsahlot@gmail.com'
+          
+      - job: 
+        pool: terraform-project
+        steps:
+        - task: TerraformTaskV4@4
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/modues/'
+            backendServiceArm: 'mini-terraform'
+            backendAzureRmResourceGroupName: 'bulbul-rg'
+            backendAzureRmStorageAccountName: 'yamlstorage1'
+            backendAzureRmContainerName: 'yaml'
+            backendAzureRmKey: 'back.tfstate'
+        - task: TerraformTaskV4@4
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/modues'
+            environmentServiceNameAzureRM: 'mini-terraform'
+        - task: TerraformTaskV4@4
+          inputs:
+            provider: 'azurerm'
+            command: 'destroy'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/modues'
+            environmentServiceNameAzureRM: 'mini-terraform'
