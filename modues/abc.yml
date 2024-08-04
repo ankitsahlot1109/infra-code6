@@ -1,40 +1,55 @@
 trigger:
-- main
+ - main
 
 pool: terraform-project
 
 stages:
-  - stage: terraforminstall
-    displayName: terraform install
+  - stage : terraforminstall
+    displayName: terraforminstall
     jobs:
-      - job:
-        displayName: jod
-        steps : 
-          - task: TerraformInstaller@1
-            inputs:
-              terraformVersion: 'latest'
+      - job : myfirstjob
+        displayName: terraforminstall
+        steps:
+        - task: TerraformInstaller@1
+          inputs:
+            terraformVersion: 'latest'
+        - task: TerraformTaskV4@4
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            backendServiceArm: 'mini-terraform'
+            backendAzureRmResourceGroupName: 'bulbul-rg'
+            backendAzureRmStorageAccountName: 'yamlstorage1'
+            backendAzureRmContainerName: 'yaml'
+            backendAzureRmKey: 'back.tfstate'
+       
+        - task: TerraformTaskV4@4
+          inputs:
+            provider: 'azurerm'
+            command: 'plan'
+            environmentServiceNameAzureRM: 'mini-terraform'
 
-          - task: TerraformTaskV4@4
-            inputs:
-              provider: 'azurerm'
-              command: 'init'
-              workingDirectory: '$(System.DefaultWorkingDirectory)/demo'
-              backendServiceArm: 'mini-terraform'
-              backendAzureRmResourceGroupName: 'bulbul-rg'
-              backendAzureRmStorageAccountName: 'yamlstorage1'
-              backendAzureRmContainerName: 'yaml'
-              backendAzureRmKey: 'back.tfstate'
-        
+        - task: TerraformTaskV4@4
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            environmentServiceNameAzureRM: 'mini-terraform'
 
-          - task: TerraformTaskV4@4
-            inputs:
-              provider: 'azurerm'
-              command: 'apply'
-              environmentServiceNameAzureRM: 'mini-terraform'
+
+
+
+
+
+
+
+
+
+
+
   
 
           
-  # - stage: ManualValidatin
+  # - stage: ManualValidation
   #   displayName: Manual Validatin
   #   pool: server
   #   dependsOn: TerraformInitPlan
