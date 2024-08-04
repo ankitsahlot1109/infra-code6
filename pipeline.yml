@@ -7,4 +7,16 @@ stages:
    jobs:
      - job:
        steps:
-             
+       - task: TerraformInstaller@1
+         inputs:
+           terraformVersion: 'latest'
+       - task: TerraformTaskV4@4
+         inputs:
+           provider: 'azurerm'
+           command: 'init'
+           workingDirectory: '$(System.DefaultWorkingDirectory)/modules'
+           backendServiceArm: 'mini-terraform'
+           backendAzureRmResourceGroupName: 'bulbul-rg'
+           backendAzureRmStorageAccountName: 'yamlstorage1'
+           backendAzureRmContainerName: 'yaml'
+           backendAzureRmKey: 'back.tfstate'
