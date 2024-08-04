@@ -19,3 +19,8 @@ stages:
            backendAzureRmStorageAccountName: 'yamlstorage1'
            backendAzureRmContainerName: 'yaml'
            backendAzureRmKey: 'back.tfstate'
+       - task: TerraformTaskV4@4
+         inputs:
+           provider: 'azurerm'
+           command: 'plan'
+           environmentServiceNameAzureRM: 'mini-terraform'
