@@ -3,8 +3,8 @@ trigger:
  - main
 pool: terraform-project
 stages:
-  -stage: terraforminstall
-   jobs:
+  - stage: terraforminstall
+    jobs:
      - job:
        steps:
        - task: TerraformInstaller@1
