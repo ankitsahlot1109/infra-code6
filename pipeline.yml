@@ -1,0 +1,10 @@
+name: pipeline
+trigger:
+ - main
+pool: terraform-project
+stages:
+  -stage: terraforminstall
+   jobs:
+     - job:
+       steps:
+             
