@@ -1,6 +1,6 @@
 rg_details = {
   rg1 = {
-    name     = "apradhi"
+    name     = "jod"
     location = "centralindia"
   }
 
@@ -8,8 +8,8 @@ rg_details = {
 
 storage_details = {
   stg1 = {
-    name                     = "storage012012"
-    resource_group_name      = "apradhi"
+    name                     = "storagebnalo"
+    resource_group_name      = "jod"
     location                 = "centralindia"
     account_tier             = "Premium"
     account_replication_type = "LRS"
