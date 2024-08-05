@@ -1,60 +1,39 @@
 rg_details = {
   rg1 = {
-    name     = "saurav"
+    name     = "apradhi"
     location = "centralindia"
   }
-  rg2 = {
-    name     = "saurav1"
-    location = "centralus"
-  }
-  rg3 = {
-    name     = "saurav2"
-    location = "eastus"
-  }
-  rg4 = {
-    name     = "saurav3"
-    location = "westus"
-  }
-  rg5 = {
-    name     = "saurav4"
-    location = "israelcentral"
-  }
+
 }
 
 storage_details = {
   stg1 = {
-    name                     = "storagenoek"
-    resource_group_name      = "saurav"
+    name                     = "storage012012"
+    resource_group_name      = "apradhi"
     location                 = "centralindia"
     account_tier             = "Premium"
     account_replication_type = "LRS"
   }
-  stg2 = {
-    name                     = "storagenoek1"
-    resource_group_name      = "saurav1"
-    location                 = "centralus"
-    account_tier             = "Standard"
-    account_replication_type = "GRS"
+}
+
+vnetvalue = {
+  vnet = {
+
+    name                = "vnet1"
+    location            = "centralindia"
+    resource_group_name = "apradhi"
+    address_space       = ["10.0.0.0/16"]
+    dns_servers         = ["10.0.0.4", "10.0.0.5"]
+
   }
-  stg3 = {
-    name                     = "storagenoek2"
-    resource_group_name      = "saurav2"
-    location                 = "eastus"
-    account_tier             = "Premium"
-    account_replication_type = "ZRS"
-  }
-  stg4 = {
-    name                     = "storagenoek3"
-    resource_group_name      = "saurav3"
-    location                 = "westus"
-    account_tier             = "Standard"
-    account_replication_type = "LRS"
-  }
-  stg5 = {
-    name                     = "storagenoek4"
-    resource_group_name      = "saurav4"
-    location                 = "israelcentral"
-    account_tier             = "Premium"
-    account_replication_type = "LRS"
+}
+
+subnetvalue = {
+  subnet = {
+    name                 = "subnet"
+    resource_group_name  = "apradhi"
+    virtual_network_name = "vnet1"
+    address_prefixes     = ["10.0.1.0/24"]
+
   }
 }
