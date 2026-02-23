@@ -8,5 +8,10 @@ for_each = var.vnet
   address_space       = each.value.address_space
   dns_servers         = each.value.dns_servers
 
+  subnet {
+    name             = "subnet1"
+    address_prefixes = ["10.0.1.0/24"]
+  }
+
 }
 

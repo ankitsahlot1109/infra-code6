@@ -1,5 +1,5 @@
-resource "azurerm_storage_account" "str" {
-  for_each                 = var.storage_map
+resource "azurerm_storage_account" "stg" {
+    for_each = var.storage_map
   name                     = each.value.name
   resource_group_name      = each.value.resource_group_name
   location                 = each.value.location
